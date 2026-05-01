@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kushall | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #00ff88;
+    --green-dim: #00cc66;
+    --green-dark: #003322;
+    --bg: #080c0a;
+    --bg2: #0d1410;
+    --bg3: #111a14;
+    --text: #c8d8cc;
+    --text-dim: #5a7a62;
+    --border: rgba(0,255,136,0.12);
+    --border-bright: rgba(0,255,136,0.35);
+  }
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .scanlines {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none; z-index: 1000;
+  }
+  .grid-bg {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(8,12,10,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px; color: var(--green);
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--text-dim); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--text-dim);
+    text-decoration: none; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  main { position: relative; z-index: 10; }
+  section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 140px; }
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 12px;
+    color: var(--green); letter-spacing: 3px; margin-bottom: 24px;
+  }
+  .hero-tag::before { content: '> '; }
+  .hero h1 {
+    font-size: 88px; font-weight: 700; line-height: 1;
+    color: #fff; letter-spacing: -2px; margin-bottom: 8px;
+  }
+  .hero h1 .accent { color: var(--green); }
+  .hero-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px; color: var(--text-dim); margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+  .hero-subtitle .cursor {
+    display: inline-block; width: 10px; height: 18px;
+    background: var(--green); vertical-align: middle;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .hero-desc {
+    font-size: 18px; color: var(--text); line-height: 1.7;
+    max-width: 560px; margin-bottom: 48px; font-weight: 400;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    padding: 14px 32px; background: var(--green); color: #080c0a;
+    border: none; letter-spacing: 1px; font-weight: 700;
+    cursor: pointer; text-transform: uppercase;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+  .btn-secondary {
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    padding: 14px 32px; background: transparent; color: var(--green);
+    border: 1px solid var(--border-bright); letter-spacing: 1px;
+    cursor: pointer; text-transform: uppercase;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(0,255,136,0.08); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px;
+    padding-top: 48px; border-top: 1px solid var(--border);
+  }
+  .stat-num { font-size: 36px; font-weight: 700; color: var(--green); font-family: 'Share Tech Mono', monospace; }
+  .stat-label { font-size: 13px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SECTION HEADERS */
+  .section-header { margin-bottom: 64px; }
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 11px;
+    color: var(--green); letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-tag::before { content: '// '; }
+  .section-title { font-size: 48px; font-weight: 700; color: #fff; line-height: 1.1; }
+  .section-line { width: 60px; height: 2px; background: var(--green); margin-top: 20px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
+  .skill-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 32px; position: relative; overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--green);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover { border-color: var(--border-bright); background: var(--bg3); }
+  .skill-card:hover::before { transform: scaleY(1); }
+  .skill-icon { font-size: 28px; margin-bottom: 16px; }
+  .skill-name { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .skill-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    padding: 4px 10px; background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.2); color: var(--green-dim);
+    letter-spacing: 0.5px;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-text p { font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 20px; }
+  .about-text .highlight { color: var(--green); font-weight: 600; }
+  .sidebar-block { background: var(--bg2); border: 1px solid var(--border); padding: 24px; margin-bottom: 16px; }
+  .sidebar-label {
+    font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    color: var(--green); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .sidebar-value { font-size: 15px; color: var(--text); font-weight: 500; }
+
+  /* FOCUS AREAS */
+  .focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .focus-card { background: var(--bg2); border: 1px solid var(--border); padding: 28px; position: relative; }
+  .focus-num {
+    font-family: 'Share Tech Mono', monospace; font-size: 48px; font-weight: 700;
+    color: rgba(0,255,136,0.08); position: absolute; top: 16px; right: 16px; line-height: 1;
+  }
+  .focus-icon { font-size: 24px; margin-bottom: 16px; }
+  .focus-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .focus-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+  .focus-badge {
+    display: inline-block; margin-top: 16px;
+    font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    padding: 4px 12px; border: 1px solid; letter-spacing: 1px;
+  }
+  .badge-learning { border-color: rgba(0,200,255,0.4); color: #00c8ff; background: rgba(0,200,255,0.05); }
+  .badge-active { border-color: rgba(0,255,136,0.4); color: var(--green); background: rgba(0,255,136,0.05); }
+  .badge-hidden { border-color: rgba(255,200,0,0.4); color: #ffc800; background: rgba(255,200,0,0.05); }
+
+  /* CONTACT */
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-text h3 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+  .contact-text p { font-size: 16px; color: var(--text-dim); line-height: 1.7; margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Share Tech Mono', monospace; font-size: 13px;
+    color: var(--text-dim); text-decoration: none;
+    padding: 12px 16px; border: 1px solid var(--border);
+    background: var(--bg2); transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border-bright); color: var(--green); background: var(--bg3); }
+  .contact-link-icon { color: var(--green); width: 16px; }
+  .terminal-box { background: var(--bg2); border: 1px solid var(--border-bright); padding: 24px; font-family: 'Share Tech Mono', monospace; }
+  .terminal-header { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .terminal-line { font-size: 13px; margin-bottom: 8px; line-height: 1.6; }
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: #fff; }
+  .t-out { color: var(--text-dim); }
+  .t-val { color: #00c8ff; }
+  .t-str { color: #ffc800; }
+
+  footer {
+    padding: 32px 48px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim);
+  }
+  footer .footer-green { color: var(--green); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+  .hero > *:nth-child(6) { animation-delay: 0.65s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 16px; }
+    section { padding: 80px 24px; }
+    .hero h1 { font-size: 56px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 32px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-logo">KUSHALL<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#focus">focus</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <p class="hero-tag">initializing portfolio_v1.0</p>
+    <h1>KUSH<span class="accent">ALL</span></h1>
+    <p class="hero-subtitle">
+      Systems thinker. Security learner. Market analyst.
+      <span class="cursor"></span>
+    </p>
+    <p class="hero-desc">
+      Early-stage cybersecurity professional with a strong technical foundation in OS internals, networking, and system-level programming. Combining analytical thinking from trading with a growing security mindset.
+    </p>
+    <div class="hero-buttons">
+      <a href="#skills" class="btn-primary">View Skills</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">OS</div>
+        <div class="stat-label">Linux & Win</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Growth mode</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-header">
+      <p class="section-tag">about me</p>
+      <h2 class="section-title">Who's behind<br>the terminal</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a CS student with a <span class="highlight">cybersecurity internship</span> under my belt and a clear direction: building depth in cloud infrastructure and security. I don't just follow tutorials — I understand fundamentals.</p>
+        <p>From processes and threads to DBMS internals, I've built the kind of <span class="highlight">OS-level understanding</span> that most developers skip. This gives me a foundation that's hard to fake and easy to build on.</p>
+        <p>Outside of tech, I trade the stock market — which has given me <span class="highlight">risk management instincts</span>, pattern recognition, and the emotional discipline to make decisions under pressure. Skills that transfer directly to security work.</p>
+        <p>Currently: building consistency, sharpening Linux skills, and leveling up toward cloud + security depth.</p>
+      </div>
+      <div class="about-sidebar">
+        <div class="sidebar-block">
+          <div class="sidebar-label">// current status</div>
+          <div class="sidebar-value">Actively learning & building</div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-label">// education</div>
+          <div class="sidebar-value">Computer Science, Undergraduate</div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-label">// experience</div>
+          <div class="sidebar-value">Cybersecurity Internship</div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-label">// interests</div>
+          <div class="sidebar-value">Cloud Security · Trading · Linux · Systems</div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-label">// mindset</div>
+          <div class="sidebar-value">Fundamentals first. Always.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header">
+      <p class="section-tag">technical skills</p>
+      <h2 class="section-title">What's in<br>the toolkit</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⌨</div>
+        <div class="skill-name">Programming</div>
+        <div class="skill-desc">Solid in logic and problem-solving. Understanding the "why" behind syntax.</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">C#</span>
+          <span class="tag">Python basics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙</div>
+        <div class="skill-name">Core CS Subjects</div>
+        <div class="skill-desc">Strong grasp of fundamentals most engineers gloss over.</div>
+        <div class="skill-tags">
+          <span class="tag">Operating Systems</span>
+          <span class="tag">DBMS</span>
+          <span class="tag">DSA basics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐧</div>
+        <div class="skill-name">Linux & Systems</div>
+        <div class="skill-desc">Terminal-native. Comfortable in Ubuntu/Kali. Built tools like port scanners.</div>
+        <div class="skill-tags">
+          <span class="tag">Ubuntu</span>
+          <span class="tag">Kali Linux</span>
+          <span class="tag">Terminal</span>
+          <span class="tag">VMs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔗</div>
+        <div class="skill-name">Networking Basics</div>
+        <div class="skill-desc">Understanding of ports, protocols, and how systems communicate.</div>
+        <div class="skill-tags">
+          <span class="tag">TCP/IP</span>
+          <span class="tag">Ports</span>
+          <span class="tag">Protocols</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Analytical Thinking</div>
+        <div class="skill-desc">From stock market trading: risk management, pattern recognition, calm under pressure.</div>
+        <div class="skill-tags">
+          <span class="tag">Risk assessment</span>
+          <span class="tag">Decision-making</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛠</div>
+        <div class="skill-name">Dev Tools</div>
+        <div class="skill-desc">Version control and development environment fundamentals.</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">Virtual Machines</span>
+          <span class="tag">Linux CLI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="section-header">
+      <p class="section-tag">focus areas</p>
+      <h2 class="section-title">Where I'm<br>heading</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <div class="focus-num">01</div>
+        <div class="focus-icon">☁</div>
+        <div class="focus-title">Cloud Computing</div>
+        <div class="focus-desc">Learning cloud infrastructure with a strategic goal: cloud → security is the smart path in 2024.</div>
+        <span class="focus-badge badge-learning">LEARNING</span>
+      </div>
+      <div class="focus-card">
+        <div class="focus-num">02</div>
+        <div class="focus-icon">🔐</div>
+        <div class="focus-title">Cybersecurity</div>
+        <div class="focus-desc">Internship experience. Understand security mindset, basic vulnerabilities, and the foundation is set. Going deeper.</div>
+        <span class="focus-badge badge-active">GROWING</span>
+      </div>
+      <div class="focus-card">
+        <div class="focus-num">03</div>
+        <div class="focus-icon">📈</div>
+        <div class="focus-title">Market & Risk Analysis</div>
+        <div class="focus-desc">Active stock trader. Risk management, pattern spotting, and emotional discipline — a hidden technical edge.</div>
+        <span class="focus-badge badge-hidden">HIDDEN WEAPON</span>
+      </div>
+      <div class="focus-card">
+        <div class="focus-num">04</div>
+        <div class="focus-icon">🧠</div>
+        <div class="focus-title">Self-Mastery</div>
+        <div class="focus-desc">Building discipline through habit tracking, gym consistency, and deliberate skill development. Not soft — it's a career multiplier.</div>
+        <span class="focus-badge badge-active">ONGOING</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <p class="section-tag">contact</p>
+      <h2 class="section-title">Let's connect</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-text">
+        <h3>Open to opportunities & conversations.</h3>
+        <p>Whether it's internships, collaborations, or just a good talk about security, trading, or systems — I'm reachable.</p>
+        <div class="contact-links">
+          <a href="mailto:your.email@domain.com" class="contact-link">
+            <span class="contact-link-icon">@</span>
+            <span>your.email@domain.com</span>
+          </a>
+          <a href="https://linkedin.com/in/kushall" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <span>linkedin.com/in/kushall</span>
+          </a>
+          <a href="https://github.com/kushall" target="_blank" class="contact-link">
+            <span class="contact-link-icon">&gt;_</span>
+            <span>github.com/kushall</span>
+          </a>
+        </div>
+      </div>
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <div class="terminal-line"><span class="t-prompt">kushall@dev:~$</span> <span class="t-cmd">whoami</span></div>
+        <div class="terminal-line"><span class="t-out">→ </span><span class="t-val">Kushall</span></div>
+        <div class="terminal-line" style="margin-top:8px;"><span class="t-prompt">kushall@dev:~$</span> <span class="t-cmd">cat skills.txt</span></div>
+        <div class="terminal-line"><span class="t-out">→ Java, C#, Linux, OS, DBMS, Git, Security</span></div>
+        <div class="terminal-line" style="margin-top:8px;"><span class="t-prompt">kushall@dev:~$</span> <span class="t-cmd">echo $STATUS</span></div>
+        <div class="terminal-line"><span class="t-str">"Open to internships & learning opportunities"</span></div>
+        <div class="terminal-line" style="margin-top:8px;"><span class="t-prompt">kushall@dev:~$</span> <span class="t-cmd">./hire_me.sh</span></div>
+        <div class="terminal-line"><span class="t-out">→ initializing contact... </span><span class="t-val">ready.</span></div>
+        <div class="terminal-line" style="margin-top:4px;"><span class="t-prompt">kushall@dev:~$</span> <span style="display:inline-block;width:8px;height:14px;background:var(--green);vertical-align:middle;animation:blink 1s steps(1) infinite;"></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>KUSHALL.DEV — <span class="footer-green">2024</span></span>
+  <span>built with <span class="footer-green">fundamentals</span> & discipline</span>
+</footer>
+
+</body>
+</html>
